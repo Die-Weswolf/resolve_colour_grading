@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaVinci Resolve Colour Wheels Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-brand">DaVinci Resolve Colour Grading</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Primaries</a></li>
+                <li><a href="hdr.html">HDR Wheels</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Colour Wheels Mastery</h1>
+            <p class="hero-subtitle">Your DaVinci Resolve Colour Grading Beginner's Guide</p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="mouse"></div>
+            </div>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Reference Image Section -->
+    <section class="reference-section">
+        <div class="container">
+            <h2>Your Reference Guide</h2>
+            <div class="image-tooltip-wrapper">
+                <div class="reference-image" style="position: relative;">
+                    <img src="imgs/ColourWheels.png" alt="DaVinci Resolve Colour Wheels panel screenshot showing four grading controls labeled Lift, Gamma, Gain, and Offset with circular color pucks and luminance sliders, arranged in the Resolve colour page interface against a dark workspace, with a technical and instructional tone" class="wheels-img">
+                    <svg class="image-hotspots" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
+                        <!-- Lift wheel and controls -->
+                        <circle class="hotspot" cx="-505" cy="461" r="150" data-wheel="lift"><title>Lift Wheel</title></circle>
+                        
+                        <!-- Gamma wheel and controls -->
+                        <circle class="hotspot" cx="162" cy="465" r="150" data-wheel="gamma"><title>Gamma Wheel</title></circle>
+                        
+                        <!-- Gain wheel and controls -->
+                        <circle class="hotspot" cx="840" cy="461" r="150" data-wheel="gain"><title>Gain Wheel</title></circle>
+                        
+                        <!-- Offset wheel and controls -->
+                        <circle class="hotspot" cx="1506" cy="468" r="150" data-wheel="offset"><title>Offset Wheel</title></circle>
+                        
+                        <!-- Top control boxes -->
+                        <rect class="hotspot" x="-335" y="47" width="180" height="150" data-control="temp"><title>Temperature</title></rect>
+                        <rect class="hotspot" x="200" y="40" width="180" height="150" data-control="tint"><title>Tint</title></rect>
+                        <rect class="hotspot" x="678" y="40" width="180" height="150" data-control="contrast"><title>Contrast</title></rect>
+                        <rect class="hotspot" x="1177" y="40" width="180" height="150" data-control="pivot"><title>Pivot</title></rect>
+                        <rect class="hotspot" x="1676" y="42" width="180" height="150" data-control="mid-detail"><title>Mid/Detail</title></rect>
+                        
+                        <!-- Bottom control boxes -->
+                        <rect class="hotspot" x="-619" y="838" width="180" height="150" data-control="color-boost"><title>Color Boost</title></rect>
+                        <rect class="hotspot" x="-155" y="837" width="180" height="150" data-control="shadows"><title>Shadows</title></rect>
+                        <rect class="hotspot" x="300" y="844" width="180" height="150" data-control="highlights"><title>Highlights</title></rect>
+                        <rect class="hotspot" x="768" y="838" width="180" height="150" data-control="saturation"><title>Saturation</title></rect>
+                        <rect class="hotspot" x="1222" y="833" width="180" height="150" data-control="hue"><title>Hue</title></rect>
+                        <rect class="hotspot" x="1667" y="827" width="180" height="150" data-control="lum-mix"><title>Lum Mix</title></rect>
+                    </svg>
+                    <div class="zone-info-tooltip" id="colour-wheels-tooltip"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Concept Section -->
+    <section class="main-concept">
+        <div class="container">
+            <h2>The Main Idea</h2>
+            <p class="concept-intro">The colour wheels control different brightness areas of your image.</p>
+            
+            <div class="wheel-cards-grid">
+                <div class="wheel-card" data-wheel="lift">
+                    <h3>Lift</h3>
+                    <p class="card-subtitle">Shadows / Blacks</p>
+                    <p class="card-desc">Dark areas</p>
+                </div>
+
+                <div class="wheel-card" data-wheel="gamma">
+                    <h3>Gamma</h3>
+                    <p class="card-subtitle">Midtones</p>
+                    <p class="card-desc">Most visible detail + skin</p>
+                </div>
+
+                <div class="wheel-card" data-wheel="gain">
+                    <h3>Gain</h3>
+                    <p class="card-subtitle">Highlights / Whites</p>
+                    <p class="card-desc">Bright areas</p>
+                </div>
+
+                <div class="wheel-card" data-wheel="offset">
+                    <h3>Offset</h3>
+                    <p class="card-subtitle">Entire Image</p>
+                    <p class="card-desc">Everything together</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Wheels Breakdown -->
+    <section class="wheels-breakdown">
+        <div class="container">
+            <!-- Lift -->
+            <div class="wheel-detail" data-wheel-detail="lift">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint lift-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 60%; top: 45%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>1. Lift = Shadows</h3>
+                        <p class="detail-intro">Controls the dark areas of your image.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Blacks</li>
+                                <li>Dark corners</li>
+                                <li>Shadows</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Move the puck toward a colour to tint the shadows.</p>
+                            <div class="example-box blue">
+                                <strong>Blue</strong> = Cooler shadows (cinematic feel)
+                            </div>
+                            <div class="example-box orange">
+                                <strong>Orange</strong> = Warmer shadows
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <div class="ring-control">
+                                <div class="ring-item">
+                                    <span class="ring-direction down">DOWN</span>
+                                    <p>Darker blacks</p>
+                                </div>
+                                <div class="ring-item">
+                                    <span class="ring-direction up">UP</span>
+                                    <p>Lifted/faded blacks</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gamma -->
+            <div class="wheel-detail" data-wheel-detail="gamma">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint gamma-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 55%; top: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>2. Gamma = Midtones</h3>
+                        <p class="detail-intro">The most important wheel for most color grading tasks.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Faces</li>
+                                <li>Skin tones</li>
+                                <li>Most objects</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds colour to the middle brightness areas where most detail lives.</p>
+                            <p style="font-style: italic; color: #ffffff; margin-top: 10px;">This is usually the MOST important wheel</p>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <div class="ring-control">
+                                <div class="ring-item">
+                                    <span class="ring-direction down">DOWN</span>
+                                    <p>Darker image</p>
+                                </div>
+                                <div class="ring-item">
+                                    <span class="ring-direction up">UP</span>
+                                    <p>Brighter image</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gain -->
+            <div class="wheel-detail" data-wheel-detail="gain">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint gain-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 50%; top: 55%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>3. Gain = Highlights</h3>
+                        <p class="detail-intro">Controls the bright areas of your image.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Sky</li>
+                                <li>Light reflections</li>
+                                <li>Bright surfaces</li>
+                                <li>White areas</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds colour to the bright areas of your image.</p>
+                            <div class="example-box blue">
+                                <strong>Blue</strong> = Moonlight feel
+                            </div>
+                            <div class="example-box warm">
+                                <strong>Yellow/Orange</strong> = Sunlight feel
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <div class="ring-control">
+                                <div class="ring-item">
+                                    <span class="ring-direction up">UP</span>
+                                    <p>Brighter highlights</p>
+                                </div>
+                                <div class="ring-item">
+                                    <span class="ring-direction down">DOWN</span>
+                                    <p>Darker highlights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offset -->
+            <div class="wheel-detail" data-wheel-detail="offset">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint offset-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 50%; top: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>4. Offset = Everything</h3>
+                        <p class="detail-intro">Controls the entire image globally.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Overall exposure</li>
+                                <li>Global colour shifts</li>
+                                <li>Fast mood adjustments</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds a colour tint to the whole image uniformly.</p>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <p>Brightens or darkens the whole image together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <!-- Gamma -->
+            <div class="wheel-detail" data-wheel-detail="gamma">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint gamma-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 55%; top: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>2. Gamma = Midtones</h3>
+                        <p class="detail-intro">The most important wheel for most color grading tasks.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Faces</li>
+                                <li>Skin tones</li>
+                                <li>Most objects</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds colour to the middle brightness areas where most detail lives.</p>
+                            <p style="font-style: italic; color: #ffffff; margin-top: 10px;">This is usually the MOST important wheel</p>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <div class="ring-control">
+                                <div class="ring-item">
+                                    <span class="ring-direction down">DOWN</span>
+                                    <p>Darker image</p>
+                                </div>
+                                <div class="ring-item">
+                                    <span class="ring-direction up">UP</span>
+                                    <p>Brighter image</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gain -->
+            <div class="wheel-detail" data-wheel-detail="gain">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint gain-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 50%; top: 55%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>3. Gain = Highlights</h3>
+                        <p class="detail-intro">Controls the bright areas of your image.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Sky</li>
+                                <li>Light reflections</li>
+                                <li>Bright surfaces</li>
+                                <li>White areas</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds colour to the bright areas of your image.</p>
+                            <div class="example-box blue">
+                                <strong>Blue</strong> = Moonlight feel
+                            </div>
+                            <div class="example-box warm">
+                                <strong>Yellow/Orange</strong> = Sunlight feel
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <div class="ring-control">
+                                <div class="ring-item">
+                                    <span class="ring-direction up">UP</span>
+                                    <p>Brighter highlights</p>
+                                </div>
+                                <div class="ring-item">
+                                    <span class="ring-direction down">DOWN</span>
+                                    <p>Darker highlights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offset -->
+            <div class="wheel-detail" data-wheel-detail="offset">
+                <div class="detail-grid">
+                    <div class="detail-visual">
+                        <div class="wheel-blueprint offset-wheel">
+                            <div class="wheel-crosshair">
+                                <div class="wheel-puck" style="left: 50%; top: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <h3>4. Offset = Everything</h3>
+                        <p class="detail-intro">Controls the entire image globally.</p>
+                        
+                        <div class="detail-section">
+                            <h4>What It Controls</h4>
+                            <ul class="control-list">
+                                <li>Overall exposure</li>
+                                <li>Global colour shifts</li>
+                                <li>Fast mood adjustments</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The Wheel (Color)</h4>
+                            <p>Adds a colour tint to the whole image uniformly.</p>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>The White Ring (Brightness)</h4>
+                            <p>Brightens or darkens the whole image together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Controls Section -->
+    <section class="top-controls">
+        <div class="container">
+            <h2>Top Controls Quick Reference</h2>
+            <div class="controls-grid">
+                <div class="control-card">
+                    <h4>Temp</h4>
+                    <p><span class="blue-text">Blue</span> ↔ <span class="orange-text">Orange</span></p>
+                </div>
+                <div class="control-card">
+                    <h4>Tint</h4>
+                    <p><span class="green-text">Green</span> ↔ <span class="magenta-text">Magenta</span></p>
+                </div>
+                <div class="control-card">
+                    <h4>Contrast</h4>
+                    <p>Difference between dark and bright</p>
+                </div>
+                <div class="control-card">
+                    <h4>Saturation</h4>
+                    <p>Colour intensity</p>
+                </div>
+                <div class="control-card">
+                    <h4>Shadows</h4>
+                    <p>Brightens/darkens dark areas</p>
+                </div>
+                <div class="control-card">
+                    <h4>Highlights</h4>
+                    <p>Recovers bright areas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grading Workflow Section -->
+    <section class="workflow">
+        <div class="container">
+            <h2>Easy Way to Grade (4 Steps)</h2>
+            
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Fix Brightness</h4>
+                        <div class="step-tools">
+                            <span class="tool">Lift</span>
+                            <span class="tool">Gamma</span>
+                            <span class="tool">Gain</span>
+                        </div>
+                        <p class="step-result">Get proper blacks, mids, and highlights</p>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">|</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Fix Colour</h4>
+                        <div class="step-tools">
+                            <span class="tool">Temp</span>
+                            <span class="tool">Tint</span>
+                        </div>
+                        <p class="step-result">Get natural skin and correct white balance</p>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">|</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Add Mood</h4>
+                        <div class="step-tools">
+                            <span class="tool">Wheel Centers</span>
+                        </div>
+                        <p class="step-result">Blue shadows or warm highlights for cinematic look</p>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">|</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Final Polish</h4>
+                        <div class="step-tools">
+                            <span class="tool">Contrast</span>
+                            <span class="tool">Saturation</span>
+                        </div>
+                        <p class="step-result">Small adjustments only!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Rules Section -->
+    <section class="important-rules">
+        <div class="container">
+            <div class="rule-card primary-rule">
+                <h3>The Golden Rule</h3>
+                <p>Professional colour grading is <strong>subtle</strong>.</p>
+                <p class="emphasis">Small movements = BIG changes</p>
+                <p style="margin-top: 15px;">If the image looks "obviously graded," you probably pushed too far.</p>
+            </div>
+
+            <div class="rule-card memory-trick">
+                <h3>Memory Trick</h3>
+                <div class="memory-grid">
+                    <div class="memory-item">
+                        <strong>Lift</strong>
+                        <p>Dark</p>
+                    </div>
+                    <div class="memory-item">
+                        <strong>Gamma</strong>
+                        <p>Middle</p>
+                    </div>
+                    <div class="memory-item">
+                        <strong>Gain</strong>
+                        <p>Bright</p>
+                    </div>
+                    <div class="memory-item">
+                        <strong>Offset</strong>
+                        <p>Everything</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-card cinematic-look">
+                <h3>The Hollywood Look</h3>
+                <p>The most common cinematic color grade:</p>
+                <div class="hollywood-breakdown">
+                    <div class="breakdown-part">
+                        <span class="part-label">Shadows</span>
+                        <span class="part-color blue-teal">Slight blue/teal</span>
+                    </div>
+                    <div class="breakdown-part">
+                        <span class="part-label">Midtones</span>
+                        <span class="part-color natural">Natural skin</span>
+                    </div>
+                    <div class="breakdown-part">
+                        <span class="part-label">Highlights</span>
+                        <span class="part-color warm-orange">Slight warm orange</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Removed footer -->
+
+    <script src="script.js"></script>
+</body>
+</html>
